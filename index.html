@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Wedding MUA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ================= VARIABLES ================= */
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8D5B0;
+  --gold-dark: #9A7A4A;
+  --cream: #FAF6F0;
+  --blush: #F5E8E0;
+  --rose: #D4907A;
+  --rose-dark: #B5705A;
+  --charcoal: #2C2421;
+  --warm-white: #FDFAF7;
+  --text-muted: #8A7A72;
+}
+
+/* ================= GLOBAL ================= */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--warm-white);
+  overflow-x: hidden;
+  font-family: 'Jost', sans-serif;
+  color: var(--charcoal);
+  cursor: none;
+}
+
+/* ================= CUSTOM CURSOR ================= */
+.cursor {
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999;
+  transition: transform 0.15s ease;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 999998;
+  transition: transform 0.4s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  transform: translate(-50%, -50%);
+}
+
+body:hover .cursor-ring { opacity: 1; }
+
+/* ================= LOADING ================= */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: var(--charcoal);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  overflow: hidden;
+}
+
+#loader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201,169,110,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(212,144,122,0.1) 0%, transparent 60%);
+}
+
+.loader-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated petals ring */
+.loader-ring {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 30px;
+  position: relative;
+}
+
+.loader-ring svg {
+  width: 100%;
+  height: 100%;
+  animation: rotateSlow 8s linear infinite;
+}
+
+.loader-ring-inner {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.loader-ring-center {
+  position: absolute;
+  inset: 48px;
+  background: radial-gradient(circle, var(--gold) 0%, var(--gold-dark) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-ring-center i {
+  color: var(--charcoal);
+  font-size: 18px;
+}
+
+@keyframes rotateSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.loader-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 6px;
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+.loader-tagline {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(232,213,176,0.5);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  animation: fadeInUp 0.8s ease 0.5s both;
+}
+
+.loader-bar-wrap {
+  width: 180px;
+  height: 1px;
+  background: rgba(201,169,110,0.2);
+  margin: 30px auto 0;
+  animation: fadeInUp 0.8s ease 0.7s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar {
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  width: 0%;
+  animation: loadBar 1.5s ease 0.9s forwards;
+}
+
+@keyframes loadBar {
+  to { width: 100%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= HEADER ================= */
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: all 0.5s ease;
+  padding: 0;
+}
+
+header.scrolled {
+  background: rgba(44, 36, 33, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(201,169,110,0.2);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 7%;
+  transition: padding 0.5s ease;
+}
+
+header.scrolled .navbar {
+  padding: 16px 7%;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: white;
+  letter-spacing: 2px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo span {
+  font-size: 9px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 44px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a i {
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover { color: white; }
+.nav-links a:hover::after { width: 100%; }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: none;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1800&q=80")
+    center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    170deg,
+    rgba(44,36,33,0.75) 0%,
+    rgba(44,36,33,0.5) 40%,
+    rgba(44,36,33,0.7) 100%
+  );
+}
+
+/* Decorative diagonal gold lines */
+.hero-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-deco::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -5%;
+  width: 1px;
+  height: 80%;
+  background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.4), transparent);
+  transform: rotate(15deg);
+}
+
+.hero-deco::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: -5%;
+  width: 1px;
+  height: 80%;
+  background: linear-gradient(to top, transparent, rgba(201,169,110,0.3), transparent);
+  transform: rotate(15deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-label {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero-label::before, .hero-label::after {
+  content: '';
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.hero-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 88px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -1px;
+  animation: fadeInUp 1s ease 0.4s both;
+  margin-bottom: 28px;
+}
+
+.hero-content h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-content p {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.7);
+  animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.4);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: fadeInUp 1s ease 1s both;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(201,169,110,0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* ================= SECTION ================= */
+section { padding: 120px 7%; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 54px;
+  font-weight: 300;
+  color: var(--charcoal);
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 20px auto 0;
+}
+
+/* ================= SCROLL ANIMATION ================= */
+.hidden {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= SLIDER ================= */
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+  height: 640px;
+  overflow: hidden;
+}
+
+.slider { width: 100%; height: 100%; position: relative; }
+
+.slide {
+  position: absolute;
+  top: 50%;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: none;
+}
+
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(44,36,33,0.85) 0%, transparent 60%);
+  z-index: 1;
+  transition: opacity 0.5s ease;
+}
+
+.slide-content {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 35px 30px;
+  color: white;
+  z-index: 2;
+}
+
+.slide-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.slide-content p {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.8;
+}
+
+.slide-tag {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,169,110,0.4);
+  padding: 5px 12px;
+  margin-bottom: 12px;
+}
+
+/* POSITIONS */
+.center {
+  width: 480px;
+  height: 630px;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 5;
+  opacity: 1;
+  box-shadow: 0 40px 80px rgba(44,36,33,0.4), 0 0 0 1px rgba(201,169,110,0.15);
+}
+
+.left {
+  width: 300px;
+  height: 440px;
+  left: 5%;
+  transform: translateY(-50%) scale(1);
+  z-index: 3;
+  opacity: 0.45;
+  filter: brightness(0.7);
+}
+
+.right {
+  width: 300px;
+  height: 440px;
+  right: 5%;
+  transform: translateY(-50%) scale(1);
+  z-index: 3;
+  opacity: 0.45;
+  filter: brightness(0.7);
+}
+
+/* Slider gold frame on center */
+.center::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 2px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ================= SLIDER BUTTONS ================= */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: 50%;
+  background: rgba(44,36,33,0.6);
+  backdrop-filter: blur(10px);
+  color: var(--gold);
+  font-size: 18px;
+  cursor: none;
+  transition: all 0.3s ease;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-btn:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+  border-color: var(--gold);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* Slide counter */
+.slide-counter {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(201,169,110,0.3);
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: var(--gold);
+  width: 20px;
+  border-radius: 2px;
+}
+
+/* ================= ABOUT ================= */
+.about {
+  background: var(--charcoal);
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.about::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212,144,122,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.about .section-header {
+  position: relative;
+  z-index: 1;
+}
+
+.about .title { color: var(--gold-light); }
+.about .section-eyebrow { color: var(--rose); }
+
+.about-body {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.about-body p {
+  line-height: 2.2;
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(232,213,176,0.65);
+  letter-spacing: 0.3px;
+}
+
+.about-features {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.feature {
+  text-align: center;
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--gold);
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.feature:hover .feature-icon {
+  background: rgba(201,169,110,0.1);
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+.feature h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.feature p {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.4);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: var(--cream);
+  text-align: center;
+  padding: 90px 20px 60px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--charcoal);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.footer-tagline {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 50px;
+}
+
+.footer-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 40px;
+}
+
+.footer-contacts {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-item i {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.contact-item span {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.footer-copy {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(138,122,114,0.5);
+  margin-top: 10px;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,16,14,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.modal-box {
+  background: var(--warm-white);
+  width: 100%;
+  max-width: 980px;
+  border-radius: 4px;
+  overflow: hidden;
+  animation: zoomIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.modal-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 520px;
+}
+
+.modal-info {
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--charcoal);
+}
+
+.modal-eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.modal-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-light);
+  font-size: 44px;
+  font-weight: 300;
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.modal-info p {
+  line-height: 2;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(232,213,176,0.6);
+}
+
+.modal-gold-line {
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+  margin: 24px 0;
+  opacity: 0.5;
+}
+
+.close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(44,36,33,0.8);
+  border: 1px solid rgba(201,169,110,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  cursor: none;
+  transition: all 0.3s ease;
+  color: var(--gold);
+  z-index: 10;
+}
+
+.close:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+  transform: rotate(90deg);
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ================= GALLERY SECTION BG ================= */
+#gallery {
+  background: var(--blush);
+  position: relative;
+}
+
+#gallery::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(30,24,22,0.97);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    gap: 0;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .nav-links.active { max-height: 400px; padding: 20px 0; }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links a {
+    justify-content: center;
+    padding: 16px 0;
+    font-size: 11px;
+  }
+
+  .hero-content h1 { font-size: 52px; }
+  .title { font-size: 38px; }
+
+  .slider-wrapper { height: 400px; }
+  .center { width: 220px; height: 360px; }
+  .left, .right { width: 110px; height: 210px; opacity: 0.25; }
+  .left { left: -15px; }
+  .right { right: -15px; }
+
+  .slide-content h3 { font-size: 18px; }
+  .slide-content p { font-size: 10px; }
+  .slider-btn { width: 44px; height: 44px; font-size: 14px; }
+
+  .about-features { gap: 30px; flex-wrap: wrap; }
+
+  .modal-box { grid-template-columns: 1fr; }
+  .modal-box img { min-height: 260px; height: 260px; }
+  .modal-info { padding: 35px 28px; }
+  .modal-info h2 { font-size: 32px; }
+
+  .footer-contacts { gap: 30px; }
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 { font-size: 38px; }
+  .hero-label { font-size: 9px; letter-spacing: 4px; }
+  section { padding: 80px 5%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ================= LOADING ================= -->
+<div id="loader">
+  <div class="loader-content">
+
+    <div class="loader-ring">
+      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer decorative ring with petals -->
+        <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+        <!-- Dotted circle -->
+        <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(201,169,110,0.5)" stroke-width="1"
+          stroke-dasharray="3 10" stroke-linecap="round"/>
+        <!-- Gold arc -->
+        <path d="M 70 6 A 64 64 0 0 1 134 70" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C9A96E"/>
+            <stop offset="100%" stop-color="#9A7A4A"/>
+          </linearGradient>
+        </defs>
+        <!-- Small accent dots -->
+        <circle cx="70" cy="6" r="3" fill="#C9A96E"/>
+        <circle cx="134" cy="70" r="3" fill="#C9A96E" opacity="0.5"/>
+      </svg>
+      <div class="loader-ring-inner"></div>
+      <div class="loader-ring-center">
+        <i class="fa-solid fa-spa"></i>
+      </div>
+    </div>
+
+    <div class="loader-brand">Glow</div>
+    <div class="loader-tagline">Wedding Make Up Artist</div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="navbar">
+
+    <div class="logo">
+      Glow MUA
+      <span>Wedding Make Up Artist</span>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navMenu">
+      <li><a href="#home"><i class="fa-solid fa-house"></i>Home</a></li>
+      <li><a href="#gallery"><i class="fa-solid fa-image"></i>Gallery</a></li>
+      <li><a href="#about"><i class="fa-solid fa-heart"></i>About</a></li>
+      <li><a href="#contact"><i class="fa-solid fa-phone"></i>Contact</a></li>
+    </ul>
+
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-deco"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">Glow Wedding MUA</div>
+    <h1>Wedding <em>Makeup</em><br>Artist</h1>
+    <p>Tampil Cantik, Elegan, dan Mempesona di Hari Pernikahanmu</p>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" class="hidden">
+
+  <div class="section-header">
+    <div class="section-eyebrow">Portfolio</div>
+    <h2 class="title">Hasil Makeup <em>Pengantin</em></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="slider-wrapper">
+
+    <button class="slider-btn prev" onclick="prevSlide()">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="slider">
+      <div class="slide left"></div>
+      <div class="slide center"></div>
+      <div class="slide right"></div>
+    </div>
+
+    <button class="slider-btn next" onclick="nextSlide()">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="slide-counter" id="slideDots"></div>
+
+  </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about hidden" id="about">
+
+  <div class="section-header">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="title" style="color:var(--gold-light)">Tentang <em style="color:var(--rose)">Kami</em></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="about-body">
+    <p>
+      Glow Wedding MUA adalah jasa makeup artist profesional
+      yang menghadirkan tampilan pengantin elegan,
+      flawless, dan tahan lama dengan sentuhan modern
+      maupun tradisional untuk hari spesialmu.
+    </p>
+  </div>
+
+  <div class="about-features">
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-wand-sparkles"></i></div>
+      <h4>Premium Products</h4>
+      <p>High-end makeup</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-clock"></i></div>
+      <h4>Long Lasting</h4>
+      <p>Tahan seharian</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-star"></i></div>
+      <h4>Profesional</h4>
+      <p>5+ tahun pengalaman</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-camera"></i></div>
+      <h4>Photo Ready</h4>
+      <p>Sempurna di kamera</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact" class="hidden">
+
+  <div class="footer-logo">Glow Wedding MUA</div>
+  <div class="footer-tagline">Beauty · Elegance · Perfection</div>
+  <div class="footer-divider"></div>
+
+  <div class="footer-contacts">
+    <div class="contact-item">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>Jakarta, Indonesia</span>
+    </div>
+    <div class="contact-item">
+      <i class="fa-solid fa-phone"></i>
+      <span>0812-3456-7890</span>
+    </div>
+    <div class="contact-item">
+      <i class="fa-solid fa-envelope"></i>
+      <span>glowweddingmua@gmail.com</span>
+    </div>
+    <div class="contact-item">
+      <i class="fa-brands fa-instagram"></i>
+      <span>@glowweddingmua</span>
+    </div>
+  </div>
+
+  <p class="footer-copy">© 2026 Glow Wedding MUA — All Rights Reserved</p>
+
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <img id="modalImg" alt="">
+    <div class="modal-info">
+      <div class="modal-eyebrow">Our Work</div>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-gold-line"></div>
+      <p id="modalDesc"></p>
+    </div>
+    <div class="close" onclick="closeModal()">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* ================= CURSOR ================= */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  cursor.style.left = mx - 5 + 'px';
+  cursor.style.top = my - 5 + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .slide, .close, .feature').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    ring.style.width = '56px';
+    ring.style.height = '56px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+/* ================= DATA ================= */
+const slides = [
+  {
+    img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=800&q=80",
+    title: "Natural Glam",
+    short: "Elegant · Timeless",
+    desc: "Makeup natural glam dengan sentuhan glowing dan warna nude yang membuat pengantin terlihat elegan dan tahan lama. Cocok untuk berbagai konsep pernikahan modern maupun formal."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80",
+    title: "Soft Wedding",
+    short: "Lembut · Modern",
+    desc: "Soft makeup bernuansa pastel dengan hasil flawless untuk konsep wedding modern. Tampilan bersih dan lembut yang tetap terlihat cantik di segala kondisi cahaya."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80",
+    title: "Traditional Look",
+    short: "Anggun · Klasik",
+    desc: "Riasan pengantin tradisional dengan sentuhan modern agar tetap elegan. Memadukan nilai budaya dengan estetika kontemporer untuk pengantin Indonesia."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800&q=80",
+    title: "Luxury Wedding",
+    short: "Mewah · Glamor",
+    desc: "Makeup glamor dengan detail premium dan tampilan pengantin mewah. Setiap detail diperhatikan dengan seksama untuk hasil yang sempurna di depan kamera."
+  }
+];
+
+let current = 0;
+
+const leftSlide   = document.querySelector(".left");
+const centerSlide = document.querySelector(".center");
+const rightSlide  = document.querySelector(".right");
+
+/* DOTS */
+const dotsContainer = document.getElementById('slideDots');
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  dotsContainer.appendChild(d);
+});
+
+function updateDots() {
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('active', i === current);
+  });
+}
+
+/* ================= CREATE SLIDE ================= */
+function createSlide(data) {
+  return `
+    <img src="${data.img}" alt="${data.title}">
+    <div class="slide-content">
+      <div class="slide-tag">Glow MUA</div>
+      <h3>${data.title}</h3>
+      <p>${data.short}</p>
+    </div>
+  `;
+}
+
+/* ================= UPDATE ================= */
+function updateSlider() {
+  const li = (current - 1 + slides.length) % slides.length;
+  const ri = (current + 1) % slides.length;
+  leftSlide.innerHTML   = createSlide(slides[li]);
+  centerSlide.innerHTML = createSlide(slides[current]);
+  rightSlide.innerHTML  = createSlide(slides[ri]);
+  centerSlide.onclick   = () => openModal(slides[current]);
+  updateDots();
+}
+
+/* ================= ANIMATION ================= */
+function slideAnimation() {
+  centerSlide.style.opacity = "0";
+  centerSlide.style.transform = "translate(-50%, -50%) scale(0.96)";
+  setTimeout(() => {
+    updateSlider();
+    centerSlide.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+    centerSlide.style.opacity = "1";
+    centerSlide.style.transform = "translate(-50%, -50%) scale(1)";
+  }, 220);
+}
+
+/* ================= AUTO SLIDE ================= */
+let autoSlide = setInterval(nextSlide, 4500);
+
+function resetAutoSlide() {
+  clearInterval(autoSlide);
+  autoSlide = setInterval(nextSlide, 4500);
+}
+
+/* ================= NEXT / PREV ================= */
+function nextSlide() {
+  current = (current + 1) % slides.length;
+  slideAnimation();
+  resetAutoSlide();
+}
+
+function prevSlide() {
+  current = (current - 1 + slides.length) % slides.length;
+  slideAnimation();
+  resetAutoSlide();
+}
+
+/* ================= MODAL ================= */
+function openModal(data) {
+  document.getElementById("modal").style.display = "flex";
+  document.getElementById("modalImg").src = data.img;
+  document.getElementById("modalTitle").innerText = data.title;
+  document.getElementById("modalDesc").innerText = data.desc;
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+window.onclick = e => {
+  const modal = document.getElementById("modal");
+  if (e.target === modal) closeModal();
+};
+
+/* ================= MOBILE MENU ================= */
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("active");
+}
+
+/* ================= HEADER SCROLL ================= */
+window.addEventListener('scroll', () => {
+  const h = document.getElementById('header');
+  if (window.scrollY > 60) h.classList.add('scrolled');
+  else h.classList.remove('scrolled');
+});
+
+/* ================= LOADING ================= */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const loader = document.getElementById("loader");
+    loader.style.opacity = "0";
+    loader.style.visibility = "hidden";
+  }, 2200);
+});
+
+/* ================= SCROLL ANIMATION ================= */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add("show");
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+
+/* ================= START ================= */
+updateSlider();
+
+</script>
+</body>
+</html>
